@@ -1,0 +1,113 @@
+:root {
+  /* Color Palette (OKLCH based) */
+  --canvas-bg: oklch(100% 0 0);           /* #ffffff */
+  --surface-bg: oklch(98% 0.005 240);       /* #f8fafc */
+  --surface-hover: oklch(95% 0.01 240);    /* #f1f5f9 */
+  --surface-active: oklch(91% 0.02 240);   /* #e2e8f0 */
+  
+  --ink-base: oklch(22% 0.04 240);         /* #0f172a */
+  --ink-muted: oklch(45% 0.03 240);        /* #475569 */
+  --ink-light: oklch(62% 0.03 240);        /* #64748b */
+  
+  --border-color: oklch(92% 0.01 240);     /* #e2e8f0 */
+  --border-color-dark: oklch(85% 0.02 240);/* #cbd5e1 */
+  
+  --accent: oklch(68% 0.15 155);           /* #14b8a6 (Teal/Mint) */
+  --accent-hover: oklch(64% 0.16 155);     /* #0d9488 */
+  --accent-muted: oklch(96% 0.03 155);     /* #f0fdfa */
+  --accent-border: oklch(86% 0.06 155);    /* #99f6e4 */
+  
+  --entra-id-blue: #0078d4;
+  --okta-blue: #007dc1;
+  
+  --error: oklch(60% 0.18 29);             /* #ef4444 */
+  --error-bg: oklch(96% 0.02 29);          /* #fef2f2 */
+  --success: oklch(65% 0.18 140);          /* #10b981 */
+  --success-bg: oklch(96% 0.02 140);        /* #ecfdf5 */
+  
+  /* Fonts & Scale */
+  --sans-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+  /* Animation */
+  --duration-normal: 180ms;
+  --easing-normal: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-base);
+  background-color: var(--canvas-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-light);
+}
+
+/* Keyboard Focus outlines */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
