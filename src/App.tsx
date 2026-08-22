@@ -349,7 +349,10 @@ function App() {
                     className="auth-input"
                     placeholder="user@company.com"
                     value={userId}
-                    onChange={(e) => setUserId(e.target.value)}
+                    onChange={(e) => {
+                      setUserId(e.target.value)
+                      if (authError) setAuthError('')
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') handleInitiateSSO('okta')
                     }}
