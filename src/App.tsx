@@ -12,7 +12,8 @@ import {
   BookOpen,
   Send,
   Sliders,
-  Menu
+  Menu,
+  Download
 } from 'lucide-react'
 import './App.css'
 
@@ -235,6 +236,19 @@ function App() {
     setIsAuthenticated(false)
     setMessages([])
     setInputVal('')
+  }
+
+  // Export chat transcript handler
+  const handleExportChat = () => {
+    if (messages.length === 0) return
+    const jsonStr = JSON.stringify(messages, null, 2)
+    const blob = new Blob([jsonStr], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `chat-transcript-${Date.now()}.json`
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
   // Format markdown helper for citation tags
@@ -560,6 +574,15 @@ function App() {
                 <span className="user-role-badge">{selectedRole} Role</span>
               </div>
             </div>
+
+            <button
+              className="btn-logout"
+              onClick={handleExportChat}
+              title="Export Chat Transcript (JSON)"
+              aria-label="Export Chat"
+            >
+              <Download size={16} />
+            </button>
 
             <button
               className="btn-logout"
